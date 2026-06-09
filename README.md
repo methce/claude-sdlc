@@ -1,0 +1,53 @@
+# claude-sdlc
+
+A **role-based agentic SDLC pipeline** for Claude Code, packaged as an installable plugin.
+Turn ad-hoc "vibe coding" into a repeatable operating model: the **Stakeholder** states a
+demand, agents move it through stages between a few human gates, and every step leaves an
+artifact that traces back to intent.
+
+Extracted from a real project (a PoE2 companion app) and generalized. v0.1 — refine per project.
+
+## The actors → Claude Code primitives
+
+| Actor | Implemented as |
+|---|---|
+| **Stakeholder** (you) | Human approval **gates** (≈3 checkpoints) |
+| **Orchestrator** (PO · Tech Lead · QA) | The main Claude Code session, switching hats via **skills** |
+| **Designer** (optional) | External design tool (e.g. Claude Design) via a `/design-brief` handoff |
+| **Devs** (jr/sr) | The `dev` **subagent** (Sonnet, own context/tools) |
+
+## The pipeline
+
+| # | Stage | Skill | Artifact | Gate |
+|---|---|---|---|---|
+| 0 | Intake (PO) | `/intake` | `docs/specs/<slug>/PRD.md` | **Stakeholder approves** |
+| 1 | Tech plan (TL) | `/techplan` | `…/TECHPLAN.md` + task briefs | self-review vs PRD |
+| 2 | Design (if UI) | `/design-brief` | design brief + handoff | **Stakeholder picks** |
+| 3 | Build | `/delegate` → `dev` | branch + diff + tests | **tests green** (hook) |
+| 4 | Review (TL) | `/code-review`, `/simplify` (built-in) | review notes | review pass |
+| 5 | QA | `/verify` (built-in) + `qa` | QA report | acceptance met |
+| 6 | Sign-off | merge + docs | merged | **Stakeholder final ✓** |
+
+Full spec: [`plugins/sdlc/PIPELINE.md`](plugins/sdlc/PIPELINE.md).
+
+## Install
+
+```bash
+# add this marketplace (from GitHub, or a local path)
+claude plugin marketplace add methce/claude-sdlc
+# install the pipeline (user scope = all your projects; or --scope project)
+claude plugin install sdlc@claude-sdlc
+```
+
+Then, in a project: paste `plugins/sdlc/templates/CLAUDE-operating-model.md` into your project's
+`CLAUDE.md`, and copy `plugins/sdlc/templates/specs-README.md` to `docs/specs/README.md`.
+
+## Adapt per project (important)
+The skills/agents are **generic templates** — tune them: set your **test command** (the hook
+defaults to `npm test`; override via `SDLC_TEST_CMD`), name your project's **reuse-these** helpers
+in the `dev` agent + `/techplan`, and point `/design-brief` at your design tool/repo. The pipeline
+is the default, not a tax — **scale the ceremony to the demand** (a one-line fix skips straight to the fix).
+
+## Supply-chain note
+Built from our own components — no third-party code ingested. Read the source before trusting any
+plugin (including this one). Prefer the official marketplace + plugins you can audit.

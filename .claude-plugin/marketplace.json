@@ -1,0 +1,12 @@
+{
+  "name": "claude-sdlc",
+  "owner": { "name": "methce", "url": "https://github.com/methce" },
+  "plugins": [
+    {
+      "name": "sdlc",
+      "source": "./plugins/sdlc",
+      "version": "0.1.0",
+      "description": "Role-based agentic SDLC pipeline run by Claude Code: Stakeholder demand → PO intake (PRD) → TL tech plan → design brief → delegate to dev subagent → review → QA → sign-off. Skills + subagents + a verify-before-commit hook + a traceability spine."
+    }
+  ]
+}
