@@ -1,8 +1,8 @@
 {
   "name": "sdlc",
   "displayName": "Agentic SDLC Pipeline",
-  "version": "0.1.0",
-  "description": "A role-based software pipeline for Claude Code: Stakeholder demand → PRD → tech plan → design → delegated build → review → QA → sign-off, with a docs/specs/ traceability spine and a verify-before-commit gate. Skills + dev/qa subagents + hook.",
+  "version": "0.2.0",
+  "description": "A role-based software pipeline for Claude Code: Stakeholder demand → PRD → tech plan → design → delegated build → review → QA → sign-off, with a docs/specs/ traceability spine and a verify-before-commit gate. Skills + dev/qa/curator/staff-engineer subagents + hook. v0.2 adds: Orchestrator boot skill, contract-first UI, screenshot-harness verification, one-correction-pass rule, and /curate + /staff-review coherence passes.",
   "author": { "name": "Roberto Foureaux", "url": "https://github.com/methce" },
-  "keywords": ["sdlc", "workflow", "pipeline", "product-owner", "tech-lead", "qa", "orchestration"]
+  "keywords": ["sdlc", "workflow", "pipeline", "product-owner", "tech-lead", "qa", "orchestration", "contract-first", "curator", "staff-engineer"]
 }

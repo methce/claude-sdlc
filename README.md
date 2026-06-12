@@ -5,16 +5,18 @@ Turn ad-hoc "vibe coding" into a repeatable operating model: the **Stakeholder**
 demand, agents move it through stages between a few human gates, and every step leaves an
 artifact that traces back to intent.
 
-Extracted from a real project (a PoE2 companion app) and generalized. v0.1 — refine per project.
+Extracted from a real project and generalized. v0.2 — refine per project.
 
 ## The actors → Claude Code primitives
 
 | Actor | Implemented as |
 |---|---|
 | **Stakeholder** (you) | Human approval **gates** (≈3 checkpoints) |
-| **Orchestrator** (PO · Tech Lead · QA) | The main Claude Code session, switching hats via **skills** |
+| **Orchestrator** (PO · Tech Lead · Eng Manager) | The main Claude Code session — boots via `/orchestrate`, switches hats via **skills** |
 | **Designer** (optional) | External design tool (e.g. Claude Design) via a `/design-brief` handoff |
 | **Devs** (jr/sr) | The `dev` **subagent** (Sonnet, own context/tools) |
+| **Curator** | The `curator` **subagent** — keeps docs/comments true to code, via `/curate` |
+| **Staff Engineer** | The `staff-engineer` **subagent** — keeps the architecture coherent, via `/staff-review` |
 
 ## The pipeline
 
@@ -27,6 +29,13 @@ Extracted from a real project (a PoE2 companion app) and generalized. v0.1 — r
 | 4 | Review (TL) | `/code-review`, `/simplify` (built-in) | review notes | review pass |
 | 5 | QA | `/verify` (built-in) + `qa` | QA report | acceptance met |
 | 6 | Sign-off | merge + docs | merged | **Stakeholder final ✓** |
+| — | Coherence (any time) | `/curate`, `/staff-review` | REVIEW.md | per-pass |
+
+**Cross-cutting additions in v0.2:** `/orchestrate` boots the session and holds all gates; `/curate`
+and `/staff-review` are standing coherence passes (run after pivots + at milestones). For UI work,
+Stage 2 uses a **contract-first** approach: the designer produces a complete state matrix + composition
+layer; build is HTML-to-HTML to the approved contract; a **screenshot-harness** captures per-state
+baselines for token-free drift detection.
 
 Full spec: [`plugins/sdlc/PIPELINE.md`](plugins/sdlc/PIPELINE.md).
 
@@ -42,10 +51,24 @@ claude plugin install sdlc@claude-sdlc
 Then, in a project: paste `plugins/sdlc/templates/CLAUDE-operating-model.md` into your project's
 `CLAUDE.md`, and copy `plugins/sdlc/templates/specs-README.md` to `docs/specs/README.md`.
 
+## Skills reference
+
+| Skill | Stage | What it does |
+|---|---|---|
+| `/intake` | 0 | Raw demand → PRD (Product Owner hat) |
+| `/techplan` | 1 | Approved PRD → TECHPLAN + task briefs (Tech Lead hat) |
+| `/design-brief` | 2 | UI demand → brief the designer + run the handoff |
+| `/delegate` | 3 | TECHPLAN task → `dev` subagent brief + review |
+| `/orchestrate` | boot | Boot the Orchestrator; reconstruct resume point; enforce directives |
+| `/curate` | cross-cutting | Docs stale-guard: run lint + judgment sweep via `curator` subagent |
+| `/staff-review` | cross-cutting | Architecture coherence: patterns, entrypoints, dead code, boundaries via `staff-engineer` |
+
 ## Adapt per project (important)
 The skills/agents are **generic templates** — tune them: set your **test command** (the hook
 defaults to `npm test`; override via `SDLC_TEST_CMD`), name your project's **reuse-these** helpers
-in the `dev` agent + `/techplan`, and point `/design-brief` at your design tool/repo. The pipeline
+in the `dev` agent + `/techplan`, point `/design-brief` at your design tool/repo, set up your
+**screenshot harness** for UI work (Playwright, Cypress, or any capture tool), and configure your
+**stale-reference lint** (the `/curate` skill uses whatever your project provides). The pipeline
 is the default, not a tax — **scale the ceremony to the demand** (a one-line fix skips straight to the fix).
 
 ## Supply-chain note
