@@ -81,6 +81,9 @@ existed only as gitignored local files — no repo track, no design-tool copy �
 - **Spec spine — one folder per feature:** `docs/specs/<slug>/` holds `PRD.md` → `TECHPLAN.md` →
   review notes → QA report. The traceability chain from intent to merged code.
 - **Branch-per-arc**; review the diff + re-run tests before merge.
+- **Push to remote every session.** `git push` your branch the same session you commit — local-only is a
+  landmine and there's no win to hoarding commits locally; remote is the durable backstop. Branch pushes are
+  safe; only the merge to the main branch is human-gated.
 - **Scale ceremony to the demand.** A one-line fix skips straight to the fix — the pipeline is the
   default, not a tax.
 
