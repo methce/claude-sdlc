@@ -25,12 +25,57 @@ leaves an artifact that traces back to intent.
 | 3 | **Build** | `/delegate` → `dev` | branch + diff + tests | **tests green** (hook) |
 | 4 | **Review** (TL) | `/code-review` + `/simplify` (built-in) | review notes | review pass |
 | 5 | **QA** | `/verify` (built-in) + `qa` | QA report | acceptance met |
+| 5.5 | **Reality Gate** (anti-drift) | real-app capture vs the committed target | full-res real-app captures, human-gated | **delivery matches the TARGET in the REAL app** |
 | 6 | **Sign-off** | merge + docs | merged + log | **Stakeholder final ✓** |
 
 **Three human gates** (approve PRD · pick design · final sign-off); the rest runs agent-to-agent.
 
 The **Orchestrator** is the role that runs this pipeline end-to-end. Boot it with `/orchestrate` at the
 start of each session; it reconstructs the resume point and holds all the gates below.
+
+## Reality Gate (Stage 5.5) — verify against the TARGET and the REAL app, never artifacts
+
+Added after a post-mortem: an arc can pass *every* existing gate (unit + e2e green, staff + curator +
+adversarial passes "clean", a recorded sign-off) while delivering a fraction of the agreed design — when
+every check validates the code against the team's own **fixtures and agent self-reports** instead of the
+**real running app** and the **committed design target**. Staff (architecture coherence) and Curator
+(doc-truth) verify *internal consistency*; **none verify delivery-vs-target**. With workflows and
+multi-agents in the loop, agents report "verified / done" and the gates rubber-stamp it. This gate closes
+that hole. **Mandatory for any workflow/multi-agent-produced UI work**; owned by the Orchestrator +
+Stakeholder; sits between QA (5) and Sign-off (6).
+
+1. **The design target is a committed, version-controlled artifact.** The state-gallery / reference truth
+   lives IN the repo (add gitignore exceptions for the truth files). A target that can be deleted or
+   silently edited is not a target — if it's missing, STOP and re-establish it first.
+2. **Verify against the REAL app, not fixtures.** Screenshot baselines + fixture-mounted component tests
+   only prove the code matches *itself* (a snapshot-update will happily bless a broken layout). Every UI
+   arc needs a **real-app gate** that drives the actual running app through its real render/data path (not
+   injected state, not a fixture server), capturing the real screen at full resolution. The Orchestrator
+   gates those captures **cell-by-cell against the committed target** — "captures passed" ≠ "matches the
+   target", and a thumbnail is not a verification. (This complements the screenshot-harness pattern below,
+   which alone is necessary-but-insufficient.)
+3. **Agent / workflow output is EVIDENCE, not truth.** A subagent/workflow reporting "verified / done / N
+   green" is an input the Orchestrator must INDEPENDENTLY confirm against reality before accepting.
+   Nothing is "done" on a self-report — the specific failure multi-agents introduce.
+4. **A human gate clears only with committed evidence.** Never record "Stakeholder approved / Gate
+   cleared" without the proof (a filled acceptance checklist + tester + date, or a linked message). An
+   orchestrator may never record an approval it did not witness.
+
+Scale down only for non-UI or trivial changes — and say so out loud.
+
+## Design-lock → design tool (the eternal visual reference — no stalling)
+
+A locked design isn't "done" until it lives in TWO durable homes: the repo (Reality-Gate rule #1) AND the
+team's design tool (e.g. Figma). The moment a design/gallery is **locked** (Stage-2 contract approved):
+1. **Commit the gallery to the repo** (tracked, gitignore-exception) — local source of truth.
+2. **Upload it to the design tool** as the design-system reference — the eternal visual source of record.
+   This is the step teams habitually defer ("sync to the design tool later") — it is NOT optional and NOT
+   deferrable; a locked design is uploaded in the same pass it is locked.
+3. **On any later change, update the design tool too** — repo gallery and design-tool reference move
+   together; neither drifts from the other.
+
+Two durable homes makes design truth unloseable. (Originated from a post-mortem where per-section galleries
+existed only as gitignored local files — no repo track, no design-tool copy — and were lost.)
 
 ## Conventions
 - **Spec spine — one folder per feature:** `docs/specs/<slug>/` holds `PRD.md` → `TECHPLAN.md` →
