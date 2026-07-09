@@ -5,8 +5,8 @@
     {
       "name": "sdlc",
       "source": "./plugins/sdlc",
-      "version": "0.2.0",
-      "description": "Role-based agentic SDLC pipeline run by Claude Code: Stakeholder demand → PO intake (PRD) → TL tech plan → design brief → delegate to dev subagent → review → QA → sign-off. v0.2 adds: Orchestrator boot skill (/orchestrate), contract-first UI with screenshot-harness verification, one-correction-pass rule, and standing coherence passes (/curate + /staff-review with curator + staff-engineer subagents). Skills + subagents + a verify-before-commit hook + a traceability spine."
+      "version": "0.3.0",
+      "description": "Role-based agentic SDLC pipeline run by Claude Code: Stakeholder demand → PO intake (PRD) → TL tech plan → design brief → delegate to dev subagent → review → QA → sign-off. v0.2 adds: Orchestrator boot skill (/orchestrate), contract-first UI with screenshot-harness verification, one-correction-pass rule, and standing coherence passes (/curate + /staff-review with curator + staff-engineer subagents). v0.3 adds: a boot resume-reconcile step (2b) that cross-checks the resume point against a sibling design repo/bridge + memory + git before proposing design/build work, and an 'already-produced?' design pre-check (consume a front-loaded/locked design, don't re-run it). Skills + subagents + a verify-before-commit hook + a traceability spine."
     }
   ]
 }
