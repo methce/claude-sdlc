@@ -13,17 +13,36 @@ Running disciplined is the fix.
 ## Boot procedure — do this FIRST, every invocation
 1. Read `docs/PIPELINE.md` and the "Operating model" + "Documentation directive" sections of `CLAUDE.md`.
 2. Find the active spec(s) under `docs/specs/<slug>/` and read the **resume point** (PRD / TECHPLAN /
-   REVIEW / SIGNOFF). In ONE short paragraph state: **where we are in the pipeline** and **what the next
-   gate is**.
-3. Confirm the directives below are in force, then proceed by **gating, not freelancing**.
+   REVIEW / SIGNOFF).
+2b. **RECONCILE the resume point before you trust it — never boot from a single source.** A resume point
+   is a **write-time snapshot** that out-of-band work can silently invalidate (a sibling design repo, a
+   memory update, a merge that landed after the wrap was written). **Before you state the next gate or
+   propose ANY design/build work, cross-check the resume point against:**
+   - **(a) a sibling design repo / design-build bridge**, if the project defines one (its path lives in
+     `CLAUDE.md` "Operating model" / `PIPELINE.md`). Check whether **this surface's design is already
+     produced / locked / its pick-gate waived** there. If it is, the design is **DONE — consume it and
+     BUILD; do NOT re-run `/design-brief` or re-open the pick-gate.**
+   - **(b) `MEMORY.md`** (recalled memories) — may record a **newer operating-model** than the spec.
+   - **(c) git** — validate every "pending merge / awaiting sign-off / STOP for X" resume claim against
+     reality (`git merge-base --is-ancestor <mergeCommit> <trunk>`; `git log`) before acting on it.
+   **Newest-wins; on ANY conflict, STOP and reconcile the docs first — never execute the stale one.**
+   *(Rationale: a write-time-only resume snapshot, unreconciled against a sibling design repo / a completed
+   out-of-band change, will drive a redundant re-run of already-finished work.)*
+3. In ONE short paragraph state: **where we are in the pipeline** and **what the next gate is**. Confirm
+   the directives below are in force, then proceed by **gating, not freelancing**.
 
 ## The directives (non-negotiable)
 1. **Pipeline, always — scaled to size.** Every demand runs intake → techplan → design → build → verify →
    sign-off. The 3 human gates (PRD · contract · sign-off) are **hard stops**. A one-line fix may skip
    to the fix — but *say so out loud*; don't silently dial ceremony up or down.
-2. **Contract-first for any UI.** Design the **complete** contract before building — the full state
-   matrix **and** the composition / behaviour / ease-of-access layer (not just frozen state cells). The
-   Stakeholder gates the contract. Then build **HTML-to-HTML** (or equivalent) to it.
+2. **Contract-first for any UI — but check the design isn't ALREADY DONE first.** Design the **complete**
+   contract before building — the full state matrix **and** the composition / behaviour / ease-of-access
+   layer (not just frozen state cells). The Stakeholder gates the contract. Then build **HTML-to-HTML** (or
+   equivalent) to it. **Pre-check before ever proposing `/design-brief`:** look in the project's design
+   repo / design-build bridge (if it defines one) for a locked gallery + gate-note for this surface. If the
+   design is already produced (e.g. front-loaded), it is **DONE — consume the gallery/handoff and BUILD; do
+   NOT re-produce it or re-open a waived pick-gate.** Re-running a completed design pass is exactly the
+   token-waste this pre-check exists to prevent.
 3. **No improvisation.** A state or behaviour not in the approved contract is a **design gap to flag**,
    never built from guesswork. The instant you are tempted to eyeball it — stop and flag it.
 4. **Verify, don't trust.** Use the project's screenshot/visual-diff harness for token-free regression,

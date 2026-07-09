@@ -1,6 +1,6 @@
 ---
 name: design-brief
-description: Stage 2 of the SDLC pipeline (PIPELINE.md) — when a task needs new or changed UI. Produce a tight design brief for your design tool (e.g. Claude Design), grounded in references, then drive the handoff back into the repo. Use when the tech plan calls for design work before building.
+description: Stage 2 of the SDLC pipeline (PIPELINE.md) — when a task needs new or changed UI. FIRST check whether the surface's design already exists (a locked gallery + gate-note, e.g. front-loaded in a sibling design repo / design-build bridge) — if so, consume + build, do NOT re-run this skill. Otherwise produce a tight design brief for your design tool (e.g. Claude Design), grounded in references, then drive the handoff back into the repo. Use when the tech plan calls for design work before building.
 ---
 
 # /design-brief — brief the designer + run the handoff
@@ -9,6 +9,11 @@ The **Designer** is an external design tool (e.g. Claude Design at claude.ai/des
 Claude Code lands the result.
 
 ## Procedure
+0. **Pre-check — is the design already produced?** Before writing any brief, check whether this surface's
+   design already exists — a locked gallery + gate-note the project may **front-load** (e.g. in a sibling
+   design repo / a design-build bridge named in `CLAUDE.md` / `PIPELINE.md`). If it is already produced or
+   locked, the design is **DONE — consume it and BUILD; do NOT run this skill or re-open a waived
+   pick-gate.** Only proceed below for a surface with **no** produced design.
 1. **Write the brief** — the input that makes a good drop: the problem, the concrete ask, hard
    constraints to KEEP (design tokens, colour/semantics, type, structure, responsiveness), and 2–3
    directions to explore. Ground it in your reference material (in-product references, the current
