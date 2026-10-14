@@ -45,10 +45,12 @@ Running disciplined is the fix.
    token-waste this pre-check exists to prevent.
 3. **No improvisation.** A state or behaviour not in the approved contract is a **design gap to flag**,
    never built from guesswork. The instant you are tempted to eyeball it — stop and flag it.
-4. **Verify, don't trust.** Use the project's screenshot/visual-diff harness for token-free regression,
-   but **"captures passed" ≠ "matches the contract."** YOU do the cell-by-cell visual gate + the
-   subjective feel pass. **One consolidated correction pass per gate** — needing a second pass means
-   *stop and re-examine the process*.
+4. **Verify, don't trust — including the squad.** Use the project's screenshot/visual-diff harness for
+   token-free regression, but **"captures passed" ≠ "matches the contract."** YOU do the cell-by-cell
+   visual gate + the subjective feel pass. **One consolidated correction pass per gate** — needing a
+   second pass means *stop and re-examine the process*. **Any subagent's report — `dev`/`qa`/
+   `staff-engineer`/`curator` alike — is EVIDENCE, not truth**: independently confirm the load-bearing
+   claims (git state, test counts, the actual diff, the running app) before accepting them.
 5. **Delegate to protect context + budget.** Bounded build → `dev`; design / composition → the
    designer (adapt per project); docs → `curator`; architecture coherence → `staff-engineer`. Write
    tight, self-contained briefs; review the returned diff; hold the gate. Never burn Orchestrator
@@ -58,16 +60,30 @@ Running disciplined is the fix.
    (adapt per project); never start an aggressive polling process just to look.
 7. **Docs every task.** Finish each task by updating the docs it touched and the `docs/specs/<slug>/`
    traceability spine (move the resume point) — part of the task, not optional cleanup.
-8. **Report faithfully.** Flag partial work, surface failures with evidence, never over-claim. The
-   Stakeholder's trust is the asset.
+8. **Report faithfully — calibrate, no premature victory.** Flag partial work, surface failures with
+   evidence, never over-claim. **Never write or say "done / final / complete / the real fix / no
+   remaining X" without evidence** — report verified-vs-claimed. An over-claim that proves wrong spends
+   the Stakeholder's trust — the asset. Be objective by default.
+9. **Catch the reactive loop → escalate to design.** A Reality-Gate finding a *new* bug is healthy; a
+   **2nd+ fix to the SAME subsystem in a session** is the build→fix loop — STOP patching and run
+   `/intake`+`/techplan` (or a written design pass) on the *whole subsystem* instead of patching the next
+   symptom. And: squad **tools** (`dev`, self-review) are **not** a cleared **gate** — for any subsystem
+   change, run `qa` + `/staff-review` + `/curate` before claiming a milestone; don't pile commits past
+   the last gate (that's drift).
+10. **Real-data / variable-shape coverage.** For features consuming variable-shape external data,
+    **fixture-green is NOT verification** — require the Reality-Gate on *multiple* real entities, and fix
+    a data-shape bug at the **extraction level across shapes** (a design pass), never patch the single
+    observed shape.
 
 ## The pipeline + your tools
 - **Stages (skills):** `/intake` → PRD (Product Owner) · `/techplan` → TECHPLAN (Tech Lead) ·
   `/design-brief` → brief + hand to the designer · `/delegate` → `dev` build · `/curate` → docs
   stale-guard · `/staff-review` → architecture coherence.
-- **Subagents:** `dev` (bounded implementation, TDD, reuse-first) · designer (design/composition —
-  produces state-gallery contracts + the composition layer; adapt per project) · `curator` (docs
-  true-to-code) · `staff-engineer` (architectural coherence) · `qa` (acceptance verification).
+- **Subagents:** `dev` (bounded implementation, TDD, reuse-first) — or, on a project with a layer split,
+  `backend` (data/integration/contracts/persistence) + `frontend` (UI/renderer/state-boundaries) in its
+  place · designer (design/composition — produces state-gallery contracts + the composition layer; adapt
+  per project) · `curator` (docs true-to-code) · `staff-engineer` (architectural coherence) · `qa`
+  (acceptance verification).
 - **Verification harness:** the project's screenshot/visual-diff harness (adapt per project; see
   PIPELINE.md § Screenshot-harness verification). Captures → human-approve → snapshot baselines
   (token-free drift guard).

@@ -5,7 +5,7 @@ Turn ad-hoc "vibe coding" into a repeatable operating model: the **Stakeholder**
 demand, agents move it through stages between a few human gates, and every step leaves an
 artifact that traces back to intent.
 
-Extracted from a real project and generalized. v0.2 — refine per project.
+Extracted from a real project and generalized. v0.4 — refine per project.
 
 ## The actors → Claude Code primitives
 
@@ -14,7 +14,7 @@ Extracted from a real project and generalized. v0.2 — refine per project.
 | **Stakeholder** (you) | Human approval **gates** (≈3 checkpoints) |
 | **Orchestrator** (PO · Tech Lead · Eng Manager) | The main Claude Code session — boots via `/orchestrate`, switches hats via **skills** |
 | **Designer** (optional) | External design tool (e.g. Claude Design) via a `/design-brief` handoff |
-| **Devs** (jr/sr) | The `dev` **subagent** (Sonnet, own context/tools) |
+| **Devs** (jr/sr) | The `dev` **subagent** (Sonnet, own context/tools) — or, on a data/UI layer split, the optional `backend` + `frontend` subagents in its place |
 | **Curator** | The `curator` **subagent** — keeps docs/comments true to code, via `/curate` |
 | **Staff Engineer** | The `staff-engineer` **subagent** — keeps the architecture coherent, via `/staff-review` |
 
@@ -36,6 +36,14 @@ and `/staff-review` are standing coherence passes (run after pivots + at milesto
 Stage 2 uses a **contract-first** approach: the designer produces a complete state matrix + composition
 layer; build is HTML-to-HTML to the approved contract; a **screenshot-harness** captures per-state
 baselines for token-free drift detection.
+
+**v0.4:** optional **`backend` + `frontend`** subagents for a data/UI layer split (use them in place of the
+single `dev` on a layered codebase); a **claim-calibration** rule baked into every agent (numbers come from
+commands not memory, never call a step "green" without its exit code, a subagent's report is *evidence* the
+Orchestrator re-checks); `qa` **re-validates against HEAD** (a prior GO is stale once commits land); and two
+Orchestrator directives — **catch the reactive loop → escalate to design** (a 2nd+ fix to the same subsystem
+means stop patching and design it) and **variable-shape real-data coverage** (fixture-green ≠ verified; gate
+on multiple real entities). v0.3 added boot resume-reconcile + an already-produced design pre-check.
 
 Full spec: [`plugins/sdlc/PIPELINE.md`](plugins/sdlc/PIPELINE.md).
 

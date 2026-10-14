@@ -11,7 +11,7 @@ leaves an artifact that traces back to intent.
 | **Stakeholder** | Human **approval gates** (≈3 checkpoints) |
 | **Orchestrator** (PO · Tech Lead · Eng Manager) | The main session — boots via `/orchestrate`, switches hats via **skills**, runs + gates the pipeline |
 | **Designer** (optional) | External design tool via `/design-brief` + handoff (adapt per project) |
-| **Devs** (jr/sr) | The `dev` **subagent** (own context + tools) |
+| **Devs** (jr/sr) | The `dev` **subagent** (own context + tools) — or, on a project with a layer split, the `backend` + `frontend` subagents in its place |
 | **Curator** | The `curator` **subagent** — keeps docs/comments true to code, via `/curate` |
 | **Staff Engineer** | The `staff-engineer` **subagent** — keeps the code/architecture coherent, via `/staff-review` |
 
@@ -129,6 +129,9 @@ or a missing gate earlier in the pipeline).
 - **One subagent owns the working tree at a time** (no parallel writers).
 - **Route by complexity:** `jr` (small, bounded) vs `sr` (cross-cutting, needs judgment). Gnarly/visual/
   feel work = the Orchestrator does it directly.
+- **Route by layer (optional).** On a project with a clear data/UI split, delegate backend/data/contract/
+  persistence briefs to the `backend` agent and renderer/state-boundary/design-handoff briefs to the
+  `frontend` agent instead of the single `dev` agent. One owner per brief either way.
 - **Every brief carries an acceptance test** + the PRD criteria + references. Reuse-first, no new deps.
 - The Orchestrator **reviews the diff + re-runs tests** before anything merges.
 
