@@ -5,7 +5,7 @@ Turn ad-hoc "vibe coding" into a repeatable operating model: the **Stakeholder**
 demand, agents move it through stages between a few human gates, and every step leaves an
 artifact that traces back to intent.
 
-Extracted from a real project and generalized. v0.4 — refine per project.
+Extracted from a real project and generalized. v0.5 — refine per project.
 
 ## The actors → Claude Code primitives
 
@@ -56,13 +56,18 @@ claude plugin marketplace add methce/claude-sdlc
 claude plugin install sdlc@claude-sdlc
 ```
 
-Then, in a project: paste `plugins/sdlc/templates/CLAUDE-operating-model.md` into your project's
-`CLAUDE.md`, and copy `plugins/sdlc/templates/specs-README.md` to `docs/specs/README.md`.
+Then, in a project, **run `/sdlc-setup` once** — it scaffolds the operating-model section into your
+`CLAUDE.md` and creates `docs/specs/README.md`, auto-detecting your test command. (The first session in
+an un-configured project also reminds you to run it.) Prefer to do it by hand? Paste
+`plugins/sdlc/templates/CLAUDE-operating-model.md` into your `CLAUDE.md` and copy
+`plugins/sdlc/templates/specs-README.md` to `docs/specs/README.md`. Either way, then boot with
+`/orchestrate`.
 
 ## Skills reference
 
 | Skill | Stage | What it does |
 |---|---|---|
+| `/sdlc-setup` | setup | One-time: scaffold `CLAUDE.md` operating-model + `docs/specs/README.md`, auto-detect test cmd (idempotent) |
 | `/intake` | 0 | Raw demand → PRD (Product Owner hat) |
 | `/techplan` | 1 | Approved PRD → TECHPLAN + task briefs (Tech Lead hat) |
 | `/design-brief` | 2 | UI demand → brief the designer + run the handoff |

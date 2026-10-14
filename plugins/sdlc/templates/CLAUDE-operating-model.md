@@ -1,14 +1,16 @@
-<!-- Paste this section into your project's CLAUDE.md (tune the project-specific bits). -->
+<!-- Paste this section into your project's CLAUDE.md (tune the project-specific bits).
+     Or just run the `/sdlc-setup` skill, which writes this for you and auto-detects the test command. -->
 
+<!-- sdlc-plugin configured -->
 ## Operating model — how a session runs
 
 This project runs on a **role-based SDLC pipeline** (the `sdlc` plugin). Boot with `/orchestrate` at
 the start of each session. Stakeholder states a demand → PO `/intake` (PRD) → TL `/techplan` →
-`/design-brief` (if UI) → `/delegate` to the `dev` subagent → `/code-review`+`/simplify` →
-`/verify`+`qa` → Stakeholder sign-off. Artifacts live in `docs/specs/<slug>/` (the traceability spine).
-Three human gates (approve PRD · pick design · final sign-off); everything else runs agent-to-agent.
-A verify-before-commit hook blocks committing broken code. **Scale the ceremony to the demand** — a
-one-line fix skips straight to the fix.
+`/design-brief` (if UI) → `/delegate` to the `dev` subagent (or `backend` / `frontend` on a layered
+codebase) → `/code-review`+`/simplify` → `/verify`+`qa` → Stakeholder sign-off. Artifacts live in
+`docs/specs/<slug>/` (the traceability spine). Three human gates (approve PRD · pick design · final
+sign-off); everything else runs agent-to-agent. A verify-before-commit hook blocks committing broken
+code. **Scale the ceremony to the demand** — a one-line fix skips straight to the fix.
 
 ### Orchestrator directives (in force every session)
 - **Contract-first for any UI.** Design the COMPLETE state matrix + composition/behaviour layer before
@@ -17,10 +19,13 @@ one-line fix skips straight to the fix.
 - **One consolidated correction pass.** More than one pass at a gate means stop + re-examine the process.
 - **Screenshot-harness verification.** Capture per state → human-approve → snapshot baselines for
   token-free drift guard. "Captures passed" ≠ "matches the contract" — the human gate certifies fidelity.
-- **Delegate to protect context.** Bounded build → `dev`; design → the designer; docs →`curator`;
-  architecture → `staff-engineer`. Write tight briefs; review the diff; hold the gate.
+- **Delegate to protect context.** Bounded build → `dev` (or `backend` / `frontend`); design → the
+  designer; docs → `curator`; architecture → `staff-engineer`. Write tight briefs; review the diff; hold
+  the gate. A subagent's report is EVIDENCE you re-check, not truth.
 - **Docs every task.** Update touched docs + the `docs/specs/<slug>/` resume point before declaring done.
 - **Verify, don't trust.** Report faithfully; surface failures with evidence; never over-claim.
+- **Catch the reactive loop.** A 2nd+ fix to the same subsystem in one session → stop patching and design
+  the subsystem (`/intake` + `/techplan`), don't chase the next symptom.
 
 <!-- Project-specific (fill in):
 - Test command: <e.g. npm test> ; typecheck/lint: <...>
